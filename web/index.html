@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Каталог скиллов и MCP</title>
+  <script src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
+  <style>
+    :root {
+      --bg: #121417;
+      --panel: #1a1d21;
+      --line: #2a2f36;
+      --text: #e8eaed;
+      --muted: #9aa3ad;
+      --accent: #c4a574;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, sans-serif; }
+    .app { display: grid; grid-template-columns: 240px 1fr 300px; height: 100%; }
+    aside, .detail { background: var(--panel); border-right: 1px solid var(--line); padding: 16px; overflow: auto; }
+    .detail { border-right: 0; border-left: 1px solid var(--line); }
+    h1 { font-size: 16px; font-weight: 600; margin: 0 0 4px; }
+    .sub { color: var(--muted); font-size: 12px; margin-bottom: 16px; }
+    input[type="search"] {
+      width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--line);
+      border-radius: 6px; padding: 8px 10px; margin-bottom: 12px;
+    }
+    .filters { display: flex; flex-direction: column; gap: 6px; }
+    button.filter {
+      text-align: left; background: transparent; color: var(--text); border: 1px solid var(--line);
+      border-radius: 6px; padding: 8px 10px; cursor: pointer; display: flex; justify-content: space-between;
+    }
+    button.filter.active { border-color: var(--accent); background: #1f1c18; }
+    button.filter .swatch { width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; display: inline-block; }
+    .legend { margin-top: 20px; color: var(--muted); font-size: 12px; }
+    .legend div { margin: 6px 0; }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+    #graph { height: 100%; }
+    .detail h2 { font-size: 18px; margin: 0 0 6px; }
+    .badge { display: inline-block; font-size: 11px; border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; margin: 0 4px 6px 0; color: var(--muted); }
+    .detail p { color: var(--text); }
+    .muted { color: var(--muted); }
+    a { color: var(--accent); }
+    .empty { color: var(--muted); padding-top: 40px; }
+    @media (max-width: 900px) {
+      .app { grid-template-columns: 1fr; grid-template-rows: auto 60vh auto; }
+      aside, .detail { border: 0; border-bottom: 1px solid var(--line); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <h1>Каталог</h1>
+      <div class="sub">Скиллы и MCP по доменам. Клик по узлу — карточка справа.</div>
+      <input id="q" type="search" placeholder="Поиск по имени…" />
+      <div id="filters" class="filters"></div>
+      <div class="legend">
+        <div><span class="dot" style="background:#e8eaed;width:14px;height:14px;border-radius:4px"></span>Домен</div>
+        <div><span class="dot" style="background:#7cb87c"></span>Скилл</div>
+        <div><span class="dot" style="background:#6b9ac4"></span>MCP</div>
+        <div>Ребро «требует» / «использует» толще, чем «в домене».</div>
+      </div>
+    </aside>
+    <div id="graph"></div>
+    <section class="detail" id="detail">
+      <div class="empty">Выберите домен слева или узел на графе.</div>
+    </section>
+  </div>
+  <script>
+    const KIND_SHAPE = { domain: "box", skill: "dot", mcp: "diamond", plugin: "triangle", rule: "square", repo: "dot" };
+    let all = { nodes: [], edges: [], domains: [] };
+    let network;
+    let activeDomain = "";
+
+    async function boot() {
+      all = await (await fetch("/api/graph")).json();
+      renderFilters();
+      draw();
+    }
+
+    function renderFilters() {
+      const el = document.getElementById("filters");
+      const total = all.nodes.filter(n => n.kind !== "domain").length;
+      const buttons = [
+        { id: "", label: "Все", color: "#e8eaed", count: total },
+        ...all.domains.map(d => ({ id: d.id, label: d.label, color: d.color, count: d.item_count }))
+      ];
+      el.innerHTML = buttons.map(b => `
+        <button class="filter ${b.id === activeDomain ? "active" : ""}" data-id="${b.id}">
+          <span><span class="swatch" style="background:${b.color}"></span>${b.label}</span>
+          <span class="muted">${b.count}</span>
+        </button>
+      `).join("");
+      el.querySelectorAll("button").forEach(btn => {
+        btn.onclick = () => { activeDomain = btn.dataset.id; renderFilters(); draw(); };
+      });
+    }
+
+    function visible() {
+      const q = document.getElementById("q").value.trim().toLowerCase();
+      const nodes = all.nodes.filter(n => {
+        if (activeDomain) {
+          if (n.kind === "domain") return n.domain === activeDomain;
+          const ids = (n.domains || []).map(d => d.id);
+          if (!ids.includes(activeDomain) && n.domain !== activeDomain) return false;
+        }
+        if (q && !(`${n.label} ${n.summary || ""}`.toLowerCase().includes(q))) return false;
+        return true;
+      });
+      const ids = new Set(nodes.map(n => n.id));
+      const edges = all.edges.filter(e => ids.has(e.from) && ids.has(e.to));
+      return { nodes, edges };
+    }
+
+    function draw() {
+      const { nodes, edges } = visible();
+      const visNodes = new vis.DataSet(nodes.map(n => ({
+        id: n.id,
+        label: n.kind === "domain" ? `${n.label}\n${n.count}` : n.label,
+        title: n.summary || n.label,
+        shape: KIND_SHAPE[n.kind] || "dot",
+        color: {
+          background: n.kind === "domain" ? n.color : shade(n.color, n.kind === "mcp" ? 0 : 0.15),
+          border: n.color,
+          highlight: { background: "#fff", border: n.color }
+        },
+        font: { color: "#e8eaed", size: n.kind === "domain" ? 16 : 12 },
+        size: n.kind === "domain" ? 36 : n.kind === "mcp" ? 18 : 12,
+        mass: n.kind === "domain" ? 6 : 1
+      })));
+      const visEdges = new vis.DataSet(edges.map((e, i) => ({
+        id: i,
+        from: e.from,
+        to: e.to,
+        label: e.rel === "in" ? "" : e.rel_label,
+        font: { color: "#9aa3ad", size: 10, strokeWidth: 0 },
+        color: { color: e.rel === "in" ? "#2a2f36" : "#6b7380" },
+        width: e.rel === "in" ? 1 : 2,
+        arrows: e.rel === "in" ? undefined : "to"
+      })));
+      const opts = {
+        physics: { barnesHut: { gravitationalConstant: -2800, springLength: 120, springConstant: 0.04 } },
+        interaction: { hover: true, tooltipDelay: 120 },
+        edges: { smooth: { type: "continuous" } }
+      };
+      const el = document.getElementById("graph");
+      if (network) network.destroy();
+      network = new vis.Network(el, { nodes: visNodes, edges: visEdges }, opts);
+      network.on("click", params => {
+        if (!params.nodes.length) return;
+        const node = all.nodes.find(n => n.id === params.nodes[0]);
+        if (node) show(node);
+      });
+    }
+
+    function shade(hex, amt) {
+      const n = parseInt(hex.slice(1), 16);
+      let r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+      r = Math.min(255, Math.round(r + (255 - r) * amt));
+      g = Math.min(255, Math.round(g + (255 - g) * amt));
+      b = Math.min(255, Math.round(b + (255 - b) * amt));
+      return `rgb(${r},${g},${b})`;
+    }
+
+    function show(n) {
+      const domains = (n.domains || []).map(d => `<span class="badge">${d.label}</span>`).join("");
+      const related = all.edges.filter(e => e.from === n.id || e.to === n.id);
+      const relHtml = related.map(e => {
+        const other = e.from === n.id ? e.to : e.from;
+        const on = all.nodes.find(x => x.id === other);
+        return `<div>${e.rel_label}: <a href="#" data-id="${other}">${on ? on.label : other}</a></div>`;
+      }).join("");
+      document.getElementById("detail").innerHTML = `
+        <div class="badge">${n.kind_label || n.kind}</div>
+        ${domains}
+        <h2>${n.label}</h2>
+        <p>${n.summary || ""}</p>
+        ${n.when_to_use ? `<p class="muted">Когда: ${n.when_to_use}</p>` : ""}
+        ${n.count != null ? `<p class="muted">${n.count} элементов в домене</p>` : ""}
+        ${relHtml ? `<h3 class="sub">Связи</h3>${relHtml}` : ""}
+      `;
+      document.querySelectorAll(".detail a[data-id]").forEach(a => {
+        a.onclick = ev => {
+          ev.preventDefault();
+          const node = all.nodes.find(x => x.id === a.dataset.id);
+          if (node) { show(node); network.selectNodes([node.id]); network.focus(node.id, { scale: 1.2 }); }
+        };
+      });
+    }
+
+    document.getElementById("q").addEventListener("input", draw);
+    boot();
+  </script>
+</body>
+</html>

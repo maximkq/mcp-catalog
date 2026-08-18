@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "mcp-catalog": {
+      "command": "py",
+      "args": ["-3", "C:\\Users\\m7629\\mcp-catalog\\mcp_server.py"]
+    }
+  }
+}

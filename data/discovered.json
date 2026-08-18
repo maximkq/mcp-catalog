@@ -1,0 +1,1351 @@
+{
+  "updated_at": "2026-08-17T21:28:16",
+  "items": [
+    {
+      "id": "repo:punkpeye/awesome-mcp-servers",
+      "kind": "repo",
+      "name": "punkpeye/awesome-mcp-servers",
+      "summary": "A collection of MCP servers.",
+      "when_to_use": "Кандидат с GitHub (92482★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/punkpeye/awesome-mcp-servers",
+      "stars": 92482,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:github/github-mcp-server",
+      "kind": "repo",
+      "name": "github/github-mcp-server",
+      "summary": "GitHub's official MCP Server",
+      "when_to_use": "Кандидат с GitHub (32310★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/github/github-mcp-server",
+      "stars": 32310,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming",
+        "research"
+      ]
+    },
+    {
+      "id": "repo:modelcontextprotocol/python-sdk",
+      "kind": "repo",
+      "name": "modelcontextprotocol/python-sdk",
+      "summary": "The official Python SDK for Model Context Protocol servers and clients",
+      "when_to_use": "Кандидат с GitHub (24035★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/modelcontextprotocol/python-sdk",
+      "stars": 24035,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "writing",
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:mksglu/context-mode",
+      "kind": "repo",
+      "name": "mksglu/context-mode",
+      "summary": "Context window optimization for AI coding agents. Sandboxes tool output (98% reduction), persists session memory, and   enforces routing across 17 platforms via MCP + hooks.",
+      "when_to_use": "Кандидат с GitHub (19921★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/mksglu/context-mode",
+      "stars": 19921,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "writing",
+        "programming",
+        "automation"
+      ]
+    },
+    {
+      "id": "repo:mcp-use/mcp-use",
+      "kind": "repo",
+      "name": "mcp-use/mcp-use",
+      "summary": "The fullstack MCP framework to develop MCP Apps for ChatGPT / Claude & MCP Servers for AI Agents.",
+      "when_to_use": "Кандидат с GitHub (10494★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/mcp-use/mcp-use",
+      "stars": 10494,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:awslabs/mcp",
+      "kind": "repo",
+      "name": "awslabs/mcp",
+      "summary": "Open source MCP Servers for AWS",
+      "when_to_use": "Кандидат с GitHub (9610★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/awslabs/mcp",
+      "stars": 9610,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:modelcontextprotocol/modelcontextprotocol",
+      "kind": "repo",
+      "name": "modelcontextprotocol/modelcontextprotocol",
+      "summary": "Specification and documentation for the Model Context Protocol",
+      "when_to_use": "Кандидат с GitHub (8977★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+      "stars": 8977,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "writing",
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:homeassistant-ai/ha-mcp",
+      "kind": "repo",
+      "name": "homeassistant-ai/ha-mcp",
+      "summary": "The Unofficial and Awesome Home Assistant MCP Server",
+      "when_to_use": "Кандидат с GitHub (4402★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/homeassistant-ai/ha-mcp",
+      "stars": 4402,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:wong2/awesome-mcp-servers",
+      "kind": "repo",
+      "name": "wong2/awesome-mcp-servers",
+      "summary": "A curated list of Model Context Protocol (MCP) servers",
+      "when_to_use": "Кандидат с GitHub (4267★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/wong2/awesome-mcp-servers",
+      "stars": 4267,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "writing",
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:apify/apify-mcp-server",
+      "kind": "repo",
+      "name": "apify/apify-mcp-server",
+      "summary": "The Apify MCP server enables your AI agents to extract data from social media, search engines, maps, e-commerce sites, or any other website using thousands of ready-made scrapers, crawlers, and automation tools available on the Apify Store.",
+      "when_to_use": "Кандидат с GitHub (3982★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/apify/apify-mcp-server",
+      "stars": 3982,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "research"
+      ]
+    },
+    {
+      "id": "repo:modelcontextprotocol/rust-sdk",
+      "kind": "repo",
+      "name": "modelcontextprotocol/rust-sdk",
+      "summary": "The official Rust SDK for the Model Context Protocol",
+      "when_to_use": "Кандидат с GitHub (3813★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/modelcontextprotocol/rust-sdk",
+      "stars": 3813,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "writing",
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:wesammustafa/claude-code-everything-you-need-to-know",
+      "kind": "repo",
+      "name": "wesammustafa/Claude-Code-Everything-You-Need-to-Know",
+      "summary": "A practical Claude Code guide with clear mental models and copy-paste examples — setup, prompt engineering, slash commands, skills, hooks, subagents, agent teams, and MCP servers. Beginner path to power-user depth. Featured in Awesome Claude Code.",
+      "when_to_use": "Кандидат с GitHub (2653★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/wesammustafa/Claude-Code-Everything-You-Need-to-Know",
+      "stars": 2653,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "design",
+        "writing",
+        "programming",
+        "automation"
+      ]
+    },
+    {
+      "id": "repo:francyjglisboa/agent-skill-creator",
+      "kind": "repo",
+      "name": "FrancyJGLisboa/agent-skill-creator",
+      "summary": "Turn any workflow into reusable AI agent skills that install on 17 platforms — Claude Code, Copilot, Cursor, Windsurf, Codex, Gemini, Kiro, and more. One SKILL.md, every platform.",
+      "when_to_use": "Кандидат с GitHub (2261★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/FrancyJGLisboa/agent-skill-creator",
+      "stars": 2261,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming",
+        "automation"
+      ]
+    },
+    {
+      "id": "repo:stacklok/toolhive",
+      "kind": "repo",
+      "name": "stacklok/toolhive",
+      "summary": "ToolHive is an enterprise-grade platform for running and managing Model Context Protocol (MCP) servers.",
+      "when_to_use": "Кандидат с GitHub (2022★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/stacklok/toolhive",
+      "stars": 2022,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "writing",
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:composio-community/awesome-claude-plugins",
+      "kind": "repo",
+      "name": "composio-community/awesome-claude-plugins",
+      "summary": "A curated list of Plugins that let you extend Claude Code with custom commands, agents, hooks, and MCP servers through the plugin system.",
+      "when_to_use": "Кандидат с GitHub (1891★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/composio-community/awesome-claude-plugins",
+      "stars": 1891,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming",
+        "automation"
+      ]
+    },
+    {
+      "id": "repo:bitbonsai/mcpvault",
+      "kind": "repo",
+      "name": "bitbonsai/mcpvault",
+      "summary": "A lightweight Model Context Protocol (MCP) server for safe Obsidian vault access",
+      "when_to_use": "Кандидат с GitHub (1620★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/bitbonsai/mcpvault",
+      "stars": 1620,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "writing",
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:yuzehao2023/awesome-mcp-servers",
+      "kind": "repo",
+      "name": "YuzeHao2023/Awesome-MCP-Servers",
+      "summary": "A curated list of Model Context Protocol (MCP) servers",
+      "when_to_use": "Кандидат с GitHub (1057★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/YuzeHao2023/Awesome-MCP-Servers",
+      "stars": 1057,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "writing",
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:ccplugins/awesome-claude-code-plugins",
+      "kind": "repo",
+      "name": "ccplugins/awesome-claude-code-plugins",
+      "summary": "Awesome Claude Code plugins — a curated list of slash commands, subagents, MCP servers, and hooks for Claude Code",
+      "when_to_use": "Кандидат с GitHub (916★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/ccplugins/awesome-claude-code-plugins",
+      "stars": 916,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming",
+        "automation"
+      ]
+    },
+    {
+      "id": "repo:modelcontextprotocol/ruby-sdk",
+      "kind": "repo",
+      "name": "modelcontextprotocol/ruby-sdk",
+      "summary": "The official Ruby SDK for the Model Context Protocol servers and clients.",
+      "when_to_use": "Кандидат с GitHub (889★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/modelcontextprotocol/ruby-sdk",
+      "stars": 889,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "writing",
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:tensorblock/awesome-mcp-servers",
+      "kind": "repo",
+      "name": "TensorBlock/awesome-mcp-servers",
+      "summary": "A comprehensive collection of Model Context Protocol (MCP) servers",
+      "when_to_use": "Кандидат с GitHub (816★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/TensorBlock/awesome-mcp-servers",
+      "stars": 816,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "writing",
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:sonarsource/sonarqube-mcp-server",
+      "kind": "repo",
+      "name": "SonarSource/sonarqube-mcp-server",
+      "summary": "Official SonarQube MCP Server for code quality and security in AI agents",
+      "when_to_use": "Кандидат с GitHub (626★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/SonarSource/sonarqube-mcp-server",
+      "stars": 626,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:gamedev-skills/awesome-gamedev-agent-skills",
+      "kind": "repo",
+      "name": "gamedev-skills/awesome-gamedev-agent-skills",
+      "summary": "67 game-dev skills for AI coding agents — Godot, Unity, Unreal, Phaser, PixiJS, three.js, Bevy, pygame, LÖVE, Roblox. Portable SKILL.md Agent Skills (the format Anthropic launched as Claude Skills), with a router that loads the right skill for your engine and task. Runs in Claude Code, Cursor, Kiro, Codex, Copilot, Gemini CLI and more.",
+      "when_to_use": "Кандидат с GitHub (532★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+      "stars": 532,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming",
+        "data"
+      ]
+    },
+    {
+      "id": "repo:punkpeye/awesome-mcp-devtools",
+      "kind": "repo",
+      "name": "punkpeye/awesome-mcp-devtools",
+      "summary": "A curated list of developer tools, SDKs, libraries, and testing utilities for Model Context Protocol (MCP) server development.",
+      "when_to_use": "Кандидат с GitHub (477★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/punkpeye/awesome-mcp-devtools",
+      "stars": 477,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "writing",
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:mxyhi/ok-skills",
+      "kind": "repo",
+      "name": "mxyhi/ok-skills",
+      "summary": "Curated AI coding agent skills and AGENTS.md playbooks for Codex, Claude Code, Cursor, OpenClaw, and other SKILL.md-compatible tools.",
+      "when_to_use": "Кандидат с GitHub (474★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/mxyhi/ok-skills",
+      "stars": 474,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:soxoj/awesome-osint-mcp-servers",
+      "kind": "repo",
+      "name": "soxoj/awesome-osint-mcp-servers",
+      "summary": "🔌 A curated list of OSINT MCP servers. Pull requests are welcomed!",
+      "when_to_use": "Кандидат с GitHub (455★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/soxoj/awesome-osint-mcp-servers",
+      "stars": 455,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:caura-ai/caura",
+      "kind": "repo",
+      "name": "caura-ai/caura",
+      "summary": "Caura (formerly MemClaw) — governed shared memory for AI agent fleets. Multi-agent, multi-tenant, MCP-native. Trust tiers, keystone policies, audit trails, knowledge graph, self-improving retrieval. Apache 2.0.",
+      "when_to_use": "Кандидат с GitHub (430★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/caura-ai/caura",
+      "stars": 430,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:decocms/studio",
+      "kind": "repo",
+      "name": "decocms/studio",
+      "summary": "Open-source control plane for your AI agents. Connect tools, hire agents, track every token and dollar",
+      "when_to_use": "Кандидат с GitHub (399★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/decocms/studio",
+      "stars": 399,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "design"
+      ]
+    },
+    {
+      "id": "repo:agent-sh/agnix",
+      "kind": "repo",
+      "name": "agent-sh/agnix",
+      "summary": "The missing linter and lsp for AI coding assistants. Validate CLAUDE.md, AGENTS.md, SKILL.md, hooks, MCP. Plugin for all major IDEs included, with autofixes.",
+      "when_to_use": "Кандидат с GitHub (384★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/agent-sh/agnix",
+      "stars": 384,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming",
+        "automation"
+      ]
+    },
+    {
+      "id": "repo:llmquant/awesome-trading-agents",
+      "kind": "repo",
+      "name": "LLMQuant/awesome-trading-agents",
+      "summary": "Curated list of LLM-driven trading agents, MCP servers, and agent skills for market research, strategy, and execution.",
+      "when_to_use": "Кандидат с GitHub (382★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/LLMQuant/awesome-trading-agents",
+      "stars": 382,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "research"
+      ]
+    },
+    {
+      "id": "repo:mozilla/firefox-devtools-mcp",
+      "kind": "repo",
+      "name": "mozilla/firefox-devtools-mcp",
+      "summary": "Model Context Protocol server for Firefox DevTools - enables AI assistants to inspect and control Firefox browser through the Remote Debugging Protocol",
+      "when_to_use": "Кандидат с GitHub (360★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/mozilla/firefox-devtools-mcp",
+      "stars": 360,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "writing",
+        "programming",
+        "research"
+      ]
+    },
+    {
+      "id": "repo:arpitg1304/robotics-agent-skills",
+      "kind": "repo",
+      "name": "arpitg1304/robotics-agent-skills",
+      "summary": "Agent skills that make AI coding assistants write production-grade robotics software. ROS1, ROS2, design patterns, SOLID principles, and testing — for Claude Code, Cursor, Copilot, and any SKILL.md-compatible agent.",
+      "when_to_use": "Кандидат с GitHub (341★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/arpitg1304/robotics-agent-skills",
+      "stars": 341,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "design",
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:apappascs/mcp-servers-hub",
+      "kind": "repo",
+      "name": "apappascs/mcp-servers-hub",
+      "summary": "Discover the most comprehensive and up-to-date collection of MCP servers in the market. This repository serves as a centralized hub, offering an extensive catalog of open-source and proprietary MCP servers, complete with features, documentation links, and contributors.",
+      "when_to_use": "Кандидат с GitHub (328★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/apappascs/mcp-servers-hub",
+      "stars": 328,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming",
+        "research"
+      ]
+    },
+    {
+      "id": "repo:jsonbored/awesome-claude",
+      "kind": "repo",
+      "name": "JSONbored/awesome-claude",
+      "summary": "HeyClaude is a curated registry and distribution surface for Claude and AI-workflow assets: agents, MCP servers, skills, commands, hooks, rules, guides, tools, jobs, Raycast feeds, static data exports, and an npm MCP package.",
+      "when_to_use": "Кандидат с GitHub (291★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/JSONbored/awesome-claude",
+      "stars": 291,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "design",
+        "programming",
+        "automation"
+      ]
+    },
+    {
+      "id": "repo:makeplane/plane-mcp-server",
+      "kind": "repo",
+      "name": "makeplane/plane-mcp-server",
+      "summary": "Plane's Official Model Context Protocol Server 🔌 ⌨️ 🔥",
+      "when_to_use": "Кандидат с GitHub (291★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/makeplane/plane-mcp-server",
+      "stars": 291,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "writing",
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:speakeasy-api/gram",
+      "kind": "repo",
+      "name": "speakeasy-api/gram",
+      "summary": "Securely scale AI usage across your organization. A single stack to Connect, Secure, Observe and Distribute agents, MCPs, and Skills within your company.",
+      "when_to_use": "Кандидат с GitHub (264★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/speakeasy-api/gram",
+      "stars": 264,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:mrpulor-gh/nuphus-mcp",
+      "kind": "repo",
+      "name": "mrpulor-gh/nuphus-mcp",
+      "summary": "Desktop automation MCP server — computer use for any AI agent: control screen, windows, mouse/keyboard, and Chrome via Model Context Protocol (stdio)",
+      "when_to_use": "Кандидат с GitHub (221★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/mrpulor-gh/nuphus-mcp",
+      "stars": 221,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "writing",
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:vaquill-ai/awesome-legaltech",
+      "kind": "repo",
+      "name": "Vaquill-AI/awesome-legaltech",
+      "summary": "A curated list of awesome LegalTech resources - open source platforms, AI models, MCP servers, companies, datasets, and tools for the global legal ecosystem.",
+      "when_to_use": "Кандидат с GitHub (201★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/Vaquill-AI/awesome-legaltech",
+      "stars": 201,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "design"
+      ]
+    },
+    {
+      "id": "repo:eric-terminal/etos-llm-studio",
+      "kind": "repo",
+      "name": "Eric-Terminal/ETOS-LLM-Studio",
+      "summary": "A native LLM client for iOS & Apple Watch. Run local GGUF models offline via llama.cpp, or connect to OpenAI/Claude/Gemini. Features local RAG, Model Context Protocol (MCP) tools, Siri Shortcuts, and cross-device sync. Built with Swift.",
+      "when_to_use": "Кандидат с GitHub (190★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/Eric-Terminal/ETOS-LLM-Studio",
+      "stars": 190,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "design",
+        "writing",
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:toolsdk-ai/toolsdk-mcp-registry",
+      "kind": "repo",
+      "name": "toolsdk-ai/toolsdk-mcp-registry",
+      "summary": "MCPSDK.dev(ToolSDK.ai)'s Awesome MCP Servers and Packages Registry and Database with Structured JSON configurations. Supports OAuth2.1, DCR...",
+      "when_to_use": "Кандидат с GitHub (184★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/toolsdk-ai/toolsdk-mcp-registry",
+      "stars": 184,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:fellowgeek/mcp-memory",
+      "kind": "repo",
+      "name": "fellowgeek/mcp-memory",
+      "summary": "An OKF-backed Model Context Protocol (MCP) server delivering persistent long-term memory and SQLite FTS5 search for AI agents.",
+      "when_to_use": "Кандидат с GitHub (179★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/fellowgeek/mcp-memory",
+      "stars": 179,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "writing",
+        "programming",
+        "research",
+        "data"
+      ]
+    },
+    {
+      "id": "repo:tinyfish-io/agentql-mcp",
+      "kind": "repo",
+      "name": "tinyfish-io/agentql-mcp",
+      "summary": "Model Context Protocol server that integrates AgentQL's data extraction capabilities.",
+      "when_to_use": "Кандидат с GitHub (177★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/tinyfish-io/agentql-mcp",
+      "stars": 177,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "writing",
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:aaronsb/google-workspace-mcp",
+      "kind": "repo",
+      "name": "aaronsb/google-workspace-mcp",
+      "summary": "A Model Context Protocol (MCP) server that provides authenticated access to Google Workspace APIs, offering integrated Authentication, Gmail, Calendar, and Drive functionality",
+      "when_to_use": "Кандидат с GitHub (165★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/aaronsb/google-workspace-mcp",
+      "stars": 165,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "writing",
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:patdolitse/piia-engram",
+      "kind": "repo",
+      "name": "Patdolitse/piia-engram",
+      "summary": "Local-first AI memory you can see, edit, and override — portable across Claude Code, Codex, Cursor, Windsurf, and other MCP coding tools.",
+      "when_to_use": "Кандидат с GitHub (157★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/Patdolitse/piia-engram",
+      "stars": 157,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming",
+        "data"
+      ]
+    },
+    {
+      "id": "repo:seb1n/awesome-ai-agent-skills",
+      "kind": "repo",
+      "name": "seb1n/awesome-ai-agent-skills",
+      "summary": "103 ready-to-use AI agent skills for Claude Code, OpenAI Codex, Gemini CLI, Cursor, GitHub Copilot, Windsurf, and other Agent Skills-compatible tools. Complete SKILL.md workflows—not a link directory.",
+      "when_to_use": "Кандидат с GitHub (156★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/seb1n/awesome-ai-agent-skills",
+      "stars": 156,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming",
+        "automation",
+        "research"
+      ]
+    },
+    {
+      "id": "repo:aliyun/alibabacloud-devops-mcp-server",
+      "kind": "repo",
+      "name": "aliyun/alibabacloud-devops-mcp-server",
+      "summary": "Yunxiao MCP Server provides AI assistants with the ability to interact with the Yunxiao platform. It provides a set of tools that interact with Yunxiao's API, allowing AI assistants to manage Codeup repository, Project, Pipeline, Packages etc.",
+      "when_to_use": "Кандидат с GitHub (153★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/aliyun/alibabacloud-devops-mcp-server",
+      "stars": 153,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:dbwls99706/ros2-engineering-skills",
+      "kind": "repo",
+      "name": "dbwls99706/ros2-engineering-skills",
+      "summary": "Agent skill for production-grade ROS 2 development. Progressive-disclosure SKILL.md covering workspace, nodes, executors, QoS, ros2_control, Nav2, MoveIt 2, real-time, and deployment. Works with Claude Code, Codex, Cursor, Gemini CLI.",
+      "when_to_use": "Кандидат с GitHub (151★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/dbwls99706/ros2-engineering-skills",
+      "stars": 151,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:dominic789654/awesome-deepseek-harness",
+      "kind": "repo",
+      "name": "Dominic789654/awesome-deepseek-harness",
+      "summary": "A curated list of plugins, skills, MCP servers, patch/profile layers, orchestrators & UIs for DeepSeek Harness (DSH). Visualization · PPT · Coding · Agents · Loops (auto-research) and more. #dsh",
+      "when_to_use": "Кандидат с GitHub (123★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/Dominic789654/awesome-deepseek-harness",
+      "stars": 123,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "design",
+        "programming",
+        "automation",
+        "research"
+      ]
+    },
+    {
+      "id": "repo:dhapat3927/mcp-edd-analytics-vantage",
+      "kind": "repo",
+      "name": "dhapat3927/mcp-edd-analytics-vantage",
+      "summary": "EDD MCP Server: Easy Digital Downloads API for Sales, Analytics & Products 2026",
+      "when_to_use": "Кандидат с GitHub (115★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/dhapat3927/mcp-edd-analytics-vantage",
+      "stars": 115,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:remnux/remnux-mcp-server",
+      "kind": "repo",
+      "name": "REMnux/remnux-mcp-server",
+      "summary": "MCP server for using the REMnux malware analysis toolkit via AI assistants",
+      "when_to_use": "Кандидат с GitHub (113★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/REMnux/remnux-mcp-server",
+      "stars": 113,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:ever-works/awesome-mcp-servers",
+      "kind": "repo",
+      "name": "ever-works/awesome-mcp-servers",
+      "summary": "A curated list of the best MCP Servers, featuring top solutions, libraries, tools, and more. - https://mcpserver.ever.works",
+      "when_to_use": "Кандидат с GitHub (96★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/ever-works/awesome-mcp-servers",
+      "stars": 96,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:antoinebou12/uml-mcp",
+      "kind": "repo",
+      "name": "antoinebou12/uml-mcp",
+      "summary": "UML-MCP Server is a UML diagram generation tool based on MCP (Model Context Protocol), which can help users generate various types of UML diagrams through natural language description or directly writing PlantUML and Mermaid and Kroki https://uml-mcp.vercel.app/docs",
+      "when_to_use": "Кандидат с GitHub (92★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/antoinebou12/uml-mcp",
+      "stars": 92,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "design",
+        "writing",
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:devopsaiguru123/awesome-agentic-devops",
+      "kind": "repo",
+      "name": "DevOpsAIguru123/awesome-agentic-devops",
+      "summary": "Curated + scored map of official MCP servers and agents for DevOps, Cloud, SRE, and Platform Engineering — every entry rated on production access, approval gates, and audit evidence.",
+      "when_to_use": "Кандидат с GitHub (75★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/DevOpsAIguru123/awesome-agentic-devops",
+      "stars": 75,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:sunanhe/awesome-medical-mcp-servers",
+      "kind": "repo",
+      "name": "sunanhe/awesome-medical-mcp-servers",
+      "summary": "A collection of Medical MCP servers.",
+      "when_to_use": "Кандидат с GitHub (69★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/sunanhe/awesome-medical-mcp-servers",
+      "stars": 69,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:aianytime/awesome-mcp-server",
+      "kind": "repo",
+      "name": "AIAnytime/Awesome-MCP-Server",
+      "summary": "All MCP Servers related projects.",
+      "when_to_use": "Кандидат с GitHub (68★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/AIAnytime/Awesome-MCP-Server",
+      "stars": 68,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:danicat/godoctor",
+      "kind": "repo",
+      "name": "danicat/godoctor",
+      "summary": "A Model Context Protocol server for Go developers",
+      "when_to_use": "Кандидат с GitHub (64★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/danicat/godoctor",
+      "stars": 64,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "writing",
+        "programming",
+        "ops"
+      ]
+    },
+    {
+      "id": "repo:mentionnetwork/awesome-agentic-commerce",
+      "kind": "repo",
+      "name": "MentionNetwork/awesome-agentic-commerce",
+      "summary": "A curated list of awesome agentic commerce resources — protocols, MCP servers, tools, apps, APIs and services for AI agents that shop, sell and transact. For store owners, developers, agencies and marketers.",
+      "when_to_use": "Кандидат с GitHub (62★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/MentionNetwork/awesome-agentic-commerce",
+      "stars": 62,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:codescene-oss/codescene-mcp-server",
+      "kind": "repo",
+      "name": "codescene-oss/codescene-mcp-server",
+      "summary": "The CodeScene MCP Server exposes CodeScene’s Code Health analysis as local AI-friendly tools.",
+      "when_to_use": "Кандидат с GitHub (61★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/codescene-oss/codescene-mcp-server",
+      "stars": 61,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:luna-prompts/skillnote",
+      "kind": "repo",
+      "name": "luna-prompts/skillnote",
+      "summary": "The open-source skill registry for AI coding agents. Create, manage, and distribute SKILL.md files across Openclaw, Claude Code, Cursor, Codex, OpenHands, Antigravity, and more.",
+      "when_to_use": "Кандидат с GitHub (57★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/luna-prompts/skillnote",
+      "stars": 57,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "writing",
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:ondata/ckan-mcp-server",
+      "kind": "repo",
+      "name": "ondata/ckan-mcp-server",
+      "summary": "MCP server for querying CKAN open data portals (package search, DataStore SQL, organizations, groups, tags)",
+      "when_to_use": "Кандидат с GitHub (57★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/ondata/ckan-mcp-server",
+      "stars": 57,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "research",
+        "data"
+      ]
+    },
+    {
+      "id": "repo:gefsikatsinelou/metasearchmcp",
+      "kind": "repo",
+      "name": "gefsikatsinelou/MetaSearchMCP",
+      "summary": "Open-source metasearch backend, MCP server, and AI search API for LLM agents. Python FastAPI search gateway with Google search via SerpBase and Serper, multi-engine search aggregation, structured JSON output, provider fallback, deduplication, and SearXNG alternative architecture for agent workflows.",
+      "when_to_use": "Кандидат с GitHub (52★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/gefsikatsinelou/MetaSearchMCP",
+      "stars": 52,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming",
+        "automation",
+        "research"
+      ]
+    },
+    {
+      "id": "repo:sdsrss/claude-mem-lite",
+      "kind": "repo",
+      "name": "sdsrss/claude-mem-lite",
+      "summary": "Persistent long-term memory for Claude Code via MCP — captures coding decisions, bugfixes, and context across sessions. Hybrid FTS5 + TF-IDF search with episode batching. Single SQLite DB, no external services. Alternative to claude-mem with 600x lower cost.",
+      "when_to_use": "Кандидат с GitHub (52★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/sdsrss/claude-mem-lite",
+      "stars": 52,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "writing",
+        "programming",
+        "research",
+        "data"
+      ]
+    },
+    {
+      "id": "repo:sassoftware/sas-mcp-server",
+      "kind": "repo",
+      "name": "sassoftware/sas-mcp-server",
+      "summary": "A self-hosted Model Context Protocol (MCP) server that connects to your SAS Viya environment and provides tools across the analytics lifecycle.",
+      "when_to_use": "Кандидат с GitHub (47★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/sassoftware/sas-mcp-server",
+      "stars": 47,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "writing",
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:firelock-ai/kin",
+      "kind": "repo",
+      "name": "firelock-ai/kin",
+      "summary": "The system of record for AI-written software. A persistent graph of entities, relationships, changes, and provenance, so humans and AI agents see what a change touches before it merges. Beside Git today.",
+      "when_to_use": "Кандидат с GitHub (45★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/firelock-ai/kin",
+      "stars": 45,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:datadog-labs/mcp-server",
+      "kind": "repo",
+      "name": "datadog-labs/mcp-server",
+      "summary": "Official Datadog MCP Server",
+      "when_to_use": "Кандидат с GitHub (43★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/datadog-labs/mcp-server",
+      "stars": 43,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:avenoxai/avenoxskills",
+      "kind": "repo",
+      "name": "avenoxai/avenoxskills",
+      "summary": "Production agent skills for Claude Code, Cursor, and any SKILL.md harness — Codex fleets, video pipeline, monorepo review bundles, multi-chain explorer.",
+      "when_to_use": "Кандидат с GitHub (42★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/avenoxai/avenoxskills",
+      "stars": 42,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming",
+        "video"
+      ]
+    },
+    {
+      "id": "repo:naorsabag/openhop",
+      "kind": "repo",
+      "name": "naorsabag/openhop",
+      "summary": "Interactive data-flow diagrams your AI agent can write. One SKILL.md — install in Claude Code, Cursor, Codex, and 11+ other clients via `npx openskills install naorsabag/openhop`.",
+      "when_to_use": "Кандидат с GitHub (41★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/naorsabag/openhop",
+      "stars": 41,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "design",
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:embedded-society/altium-designer-mcp",
+      "kind": "repo",
+      "name": "embedded-society/altium-designer-mcp",
+      "summary": "MCP server for AI-assisted management of Altium Designer component libraries",
+      "when_to_use": "Кандидат с GitHub (37★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/embedded-society/altium-designer-mcp",
+      "stars": 37,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "design"
+      ]
+    },
+    {
+      "id": "repo:markhuangai/dense-mem",
+      "kind": "repo",
+      "name": "markhuangai/dense-mem",
+      "summary": "Self-hosted AI agent memory server with MCP, evidence provenance, typed claims, conflict detection, embeddings, recall, PostgreSQL, and pgvector",
+      "when_to_use": "Кандидат с GitHub (36★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/markhuangai/dense-mem",
+      "stars": 36,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming",
+        "data"
+      ]
+    },
+    {
+      "id": "repo:dicklesworthstone/fastmcp_rust",
+      "kind": "repo",
+      "name": "Dicklesworthstone/fastmcp_rust",
+      "summary": "Rust framework for building Model Context Protocol servers with cancel-correct async, zero-copy serialization, and first-class tool/resource/prompt abstractions",
+      "when_to_use": "Кандидат с GitHub (35★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/Dicklesworthstone/fastmcp_rust",
+      "stars": 35,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "design",
+        "writing",
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:kernel/kernel-mcp-server",
+      "kind": "repo",
+      "name": "kernel/kernel-mcp-server",
+      "summary": "Open-source MCP server for secure, low-latency cloud-browser automation on Kernel.",
+      "when_to_use": "Кандидат с GitHub (32★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/kernel/kernel-mcp-server",
+      "stars": 32,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "research"
+      ]
+    },
+    {
+      "id": "repo:jmrplens/gitlab-mcp-server",
+      "kind": "repo",
+      "name": "jmrplens/gitlab-mcp-server",
+      "summary": "Open source GitLab MCP server for AI assistants: 2-tool dynamic find/execute over 850+ GitLab actions (1,000+ Enterprise), stdio/HTTP/OAuth, safe/read-only modes.",
+      "when_to_use": "Кандидат с GitHub (31★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/jmrplens/gitlab-mcp-server",
+      "stars": 31,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:qase-tms/qase-mcp-server",
+      "kind": "repo",
+      "name": "qase-tms/qase-mcp-server",
+      "summary": "An official Qase MCP server",
+      "when_to_use": "Кандидат с GitHub (31★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/qase-tms/qase-mcp-server",
+      "stars": 31,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:1102tools-dev/federal-contracting-skills",
+      "kind": "repo",
+      "name": "1102tools-dev/federal-contracting-skills",
+      "summary": "Free universal agent skills for federal contracting: SOW/PWS builder, three IGCE builders (FFP, LH/T&M, cost-reimbursement), OT project description, and OT cost analysis. Portable SKILL.md format, runs on Claude, Codex, Gemini, Copilot, Grok, Cursor, DeepSeek Harness, opencode, and LibreChat. For GS-1102s and small businesses.",
+      "when_to_use": "Кандидат с GitHub (25★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/1102tools-dev/federal-contracting-skills",
+      "stars": 25,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "design",
+        "programming",
+        "data"
+      ]
+    },
+    {
+      "id": "repo:servosity/msp-skills",
+      "kind": "repo",
+      "name": "Servosity/msp-skills",
+      "summary": "Free MCP servers + Claude Code Skills for MSP tools - PSA, RMM, backup, M365. Local-first: your data never leaves your network.",
+      "when_to_use": "Кандидат с GitHub (25★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/Servosity/msp-skills",
+      "stars": 25,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:olgasafonova/miro-mcp-server",
+      "kind": "repo",
+      "name": "olgasafonova/miro-mcp-server",
+      "summary": "MCP server for controlling Miro whiteboards with AI assistants",
+      "when_to_use": "Кандидат с GitHub (25★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/olgasafonova/miro-mcp-server",
+      "stars": 25,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:didit-protocol/skills",
+      "kind": "repo",
+      "name": "didit-protocol/skills",
+      "summary": "Official Didit Agent Skills — 12 production-ready skills for identity verification, KYC, AML screening, biometric APIs, and session management. Compatible with Cursor, OpenClaw/ClawHub, and any SKILL.md-compatible agent.",
+      "when_to_use": "Кандидат с GitHub (24★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/didit-protocol/skills",
+      "stars": 24,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:boettiger-lab/mcp-data-server",
+      "kind": "repo",
+      "name": "boettiger-lab/mcp-data-server",
+      "summary": "Duckdb-based MCP server for datasets",
+      "when_to_use": "Кандидат с GitHub (23★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/boettiger-lab/mcp-data-server",
+      "stars": 23,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:colinvaughn/synaptic",
+      "kind": "repo",
+      "name": "ColinVaughn/Synaptic",
+      "summary": "Auditable code intelligence for AI agents - map dependencies, predict change impact, select the right tests, and verify refactors before they ship.",
+      "when_to_use": "Кандидат с GitHub (21★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/ColinVaughn/Synaptic",
+      "stars": 21,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming",
+        "data"
+      ]
+    },
+    {
+      "id": "repo:marceloeatworld/nixos-ai-skill",
+      "kind": "repo",
+      "name": "marceloeatworld/nixos-ai-skill",
+      "summary": "Auto-updated NixOS & Nix ecosystem documentation for AI coding assistants — works with 33+ tools via the Agent Skills standard (SKILL.md)",
+      "when_to_use": "Кандидат с GitHub (21★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/marceloeatworld/nixos-ai-skill",
+      "stars": 21,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:olgasafonova/mediawiki-mcp-server",
+      "kind": "repo",
+      "name": "olgasafonova/mediawiki-mcp-server",
+      "summary": "MCP server for MediaWiki wikis - search, read, and edit wiki content from AI assistants",
+      "when_to_use": "Кандидат с GitHub (20★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/olgasafonova/mediawiki-mcp-server",
+      "stars": 20,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "research"
+      ]
+    },
+    {
+      "id": "repo:rsl-innovation/mem-port",
+      "kind": "repo",
+      "name": "rsl-innovation/mem-port",
+      "summary": "A local MCP (Model Context Protocol) server for portable, long-term agentic memory — a thumb drive for your AI context.",
+      "when_to_use": "Кандидат с GitHub (20★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/rsl-innovation/mem-port",
+      "stars": 20,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "writing",
+        "programming",
+        "data"
+      ]
+    },
+    {
+      "id": "repo:docdyhr/simplenote-mcp-server",
+      "kind": "repo",
+      "name": "docdyhr/simplenote-mcp-server",
+      "summary": "MCP Server for Simplenote integration with Claude Desktop",
+      "when_to_use": "Кандидат с GitHub (19★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/docdyhr/simplenote-mcp-server",
+      "stars": 19,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:exasol/mcp-server",
+      "kind": "repo",
+      "name": "exasol/mcp-server",
+      "summary": "Exasol MCP server. Provides knowledge about the Exasol database to an LLM through the Model Context Protocol.",
+      "when_to_use": "Кандидат с GitHub (18★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/exasol/mcp-server",
+      "stars": 18,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "writing",
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:gindhar2112/frida-mcp",
+      "kind": "repo",
+      "name": "Gindhar2112/frida-mcp",
+      "summary": "Enable AI-driven automated Android dynamic analysis by controlling Frida through the Model Context Protocol for streamlined reverse engineering.",
+      "when_to_use": "Кандидат с GitHub (15★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/Gindhar2112/frida-mcp",
+      "stars": 15,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "writing",
+        "programming",
+        "automation"
+      ]
+    },
+    {
+      "id": "repo:codealive-ai/codealive-skills",
+      "kind": "repo",
+      "name": "CodeAlive-AI/codealive-skills",
+      "summary": "Agent skills for CodeAlive — semantic code search and AI-powered codebase answers. Works with Claude Code, Codex, Antigravity, Cursor, OpenCode, Copilot, Windsurf, Gemini CLI, and other SKILL.md-compatible agents.",
+      "when_to_use": "Кандидат с GitHub (14★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/CodeAlive-AI/codealive-skills",
+      "stars": 14,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming",
+        "research"
+      ]
+    },
+    {
+      "id": "repo:xaiht/tlamatini",
+      "kind": "repo",
+      "name": "XAIHT/Tlamatini",
+      "summary": "Tlamatini is a self-hosted AI developer assistant for local or cloud LLMs: hybrid RAG (FAISS+BM25) over your codebase, a 100+ tool Multi-Turn engine, an 86-agent visual workflow designer, 28 SKILL.md skills, a universal MCP client, and ACPX, a runtime for external coding agents like Claude Code, Codex, Cursor and Gemini CLI.",
+      "when_to_use": "Кандидат с GitHub (14★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/XAIHT/Tlamatini",
+      "stars": 14,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "design",
+        "programming",
+        "automation"
+      ]
+    },
+    {
+      "id": "repo:mindstone/mcp-servers",
+      "kind": "repo",
+      "name": "mindstone/mcp-servers",
+      "summary": "Production-ready MCP connectors for popular SaaS tools. Works with Claude Desktop, Cursor, Rebel, and any MCP host.",
+      "when_to_use": "Кандидат с GitHub (10★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/mindstone/mcp-servers",
+      "stars": 10,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:spacezephyr/build-your-harness",
+      "kind": "repo",
+      "name": "SpaceZephyr/build-your-harness",
+      "summary": "两个配套的 Agent Skill：一个搭 harness，一个给 harness 体检。标准 SKILL.md 格式，Claude Code / Codex / Cursor / OpenClaw 通用，脚本也能直接当 CLI 跑。五层框架 + 可视化报告，破坏性动作一律先出方案等你点头。零依赖。",
+      "when_to_use": "Кандидат с GitHub (6★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/SpaceZephyr/build-your-harness",
+      "stars": 6,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "design",
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:marceloeatworld/hyprland-ai-skill",
+      "kind": "repo",
+      "name": "marceloeatworld/hyprland-ai-skill",
+      "summary": "Auto-updated Hyprland wiki documentation for AI coding assistants — works with 33+ tools via the Agent Skills standard (SKILL.md)",
+      "when_to_use": "Кандидат с GitHub (6★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/marceloeatworld/hyprland-ai-skill",
+      "stars": 6,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:skywain/trip-planner-skill",
+      "kind": "repo",
+      "name": "skywain/trip-planner-skill",
+      "summary": "Agent skill for AI trip planning (Claude Code · Codex · Gemini CLI · Cursor · Copilot · any SKILL.md agent) — verified, bookable itineraries: hour-by-hour days, real flight prices, offline KML maps, eight themed page designs · 旅行规划 / 行程 / 机票比价",
+      "when_to_use": "Кандидат с GitHub (6★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/skywain/trip-planner-skill",
+      "stars": 6,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "design",
+        "programming"
+      ]
+    },
+    {
+      "id": "repo:donald-ada/workinggenius",
+      "kind": "repo",
+      "name": "donald-ada/workinggenius",
+      "summary": "Work doesn't fail at random — it fails at whichever genius got skipped. The Six Working Geniuses (Wonder, Invention, Discernment, Galvanizing, Enablement, Tenacity) as Agent Skills for coding agents. Claude Code, Cursor, Codex & any SKILL.md client.",
+      "when_to_use": "Кандидат с GitHub (5★). Смотреть README, не ставить вслепую.",
+      "repo_url": "https://github.com/donald-ada/workinggenius",
+      "stars": 5,
+      "installed": 0,
+      "install_hint": "review README and license before adding as MCP",
+      "domains": [
+        "programming"
+      ]
+    }
+  ]
+}
