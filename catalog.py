@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import math
 import re
 import sqlite3
 from datetime import datetime
@@ -11,6 +12,7 @@ ROOT = Path(__file__).resolve().parent
 DB_PATH = ROOT / "data" / "catalog.db"
 SEED_PATH = ROOT / "data" / "seed.json"
 DISCOVERED_PATH = ROOT / "data" / "discovered.json"
+TOPS_PATH = ROOT / "data" / "tops.json"
 
 KIND_LABEL = {
     "skill": "скилл",
@@ -29,22 +31,81 @@ REL_LABEL = {
 
 DOMAIN_HINTS = {
     "design": (
-        "figma", "ui", "css", "layout", "diagram", "slides", "motion",
-        "design", "visual", "canvas", "figjam", "swiftui", "token",
+        "figma", "figjam", "ui", "css", "layout", "diagram", "slides",
+        "motion", "design", "visual", "canvas", "swiftui", "blender",
+        "maya", "catia", "miro", "whiteboard", "design-system", "design token",
     ),
     "writing": (
-        "text", "caption", "commit message", "rename-chat", "docs",
-        "copy", "markdown", "prompt", "writing", "subtitle",
+        "caption", "commit message", "rename-chat", "docs", "documentation",
+        "copywriting", "markdown", "prompt", "writing", "subtitle",
+        "obsidian", "simplenote", "zotero",
     ),
     "programming": (
         "code", "git", "review", "sdk", "debug", "test", "python",
-        "typescript", "hook", "pr", "shell", "compiler",
+        "typescript", "compiler", "lsp", "linter", "refactor",
     ),
-    "video": ("vyra", "video", "timeline", "motion graphic", "caption template"),
-    "automation": ("automate", "loop", "cron", "workflow", "autopilot", "hook"),
-    "research": ("search", "discover", "github", "browser", "catalog", "research"),
-    "data": ("sql", "excel", "spreadsheet", "metrics", "chart", "table"),
-    "ops": ("linear", "ticket", "release", "sprint", "status", "doctor"),
+    "video": (
+        "vyra", "video", "timeline", "motion graphic", "caption template",
+        "ffmpeg", "tiktok", "shorts", "reel",
+    ),
+    "automation": ("automate", "loop", "cron", "workflow", "autopilot", "hook", "n8n"),
+    "research": (
+        "search", "discover", "github", "browser", "catalog", "research",
+        "arxiv", "papers", "scientific", "osint",
+    ),
+    "data": (
+        "sql", "excel", "spreadsheet", "metrics", "chart", "table",
+        "mysql", "database", "duckdb", "postgres", "analytics",
+    ),
+    "ops": (
+        "linear", "ticket", "release", "sprint", "kubernetes", "k8s",
+        "buildkite", "devops", "deploy", "sre", "ci/cd", "pipeline",
+        "ssh", "basecamp",
+    ),
+}
+
+# Representative tasks used for weekly tops / comparisons.
+DOMAIN_TASKS = {
+    "design": [
+        "сверстать экран по Figma и выгрузить дизайн в код",
+        "нарисовать диаграмму или собрать дизайн-систему",
+        "поправить CSS и визуальную вёрстку без макета",
+    ],
+    "writing": [
+        "написать документацию и промпт",
+        "подписи, копирайт, markdown-текст",
+        "заметки в Obsidian / Zotero / wiki",
+    ],
+    "programming": [
+        "ревью кода и отладка",
+        "собрать MCP-сервер или SDK",
+        "написать скилл SKILL.md для агента",
+    ],
+    "video": [
+        "смонтировать ролик и субтитры",
+        "сгенерировать короткое видео для агента",
+        "разобрать видеофайл через MCP",
+    ],
+    "automation": [
+        "настроить cron / Cursor Automation",
+        "хуки агента и автопилот PR",
+        "автоматизировать Excel или рабочий цикл",
+    ],
+    "research": [
+        "найти MCP и скиллы на GitHub",
+        "поиск по бумагам, вебу и каталогам",
+        "исследование с браузером и GitHub MCP",
+    ],
+    "data": [
+        "SQL-запрос и отчёт по таблице",
+        "Excel / аналитика / метрики",
+        "долговременная память агента в SQLite",
+    ],
+    "ops": [
+        "тикеты Linear и статус спринта",
+        "CI/CD, Kubernetes, релизы",
+        "инфраструктура: SSH, pipeline, DevOps MCP",
+    ],
 }
 
 
@@ -170,18 +231,26 @@ def upsert_item(con: sqlite3.Connection, item: dict, domains: list[str]) -> None
             item.get("repo_url"),
         ),
     )
-    for domain_id in domains:
-        con.execute(
-            "INSERT OR IGNORE INTO item_domains(item_id,domain_id) VALUES(?,?)",
-            (item["id"], domain_id),
-        )
+    if domains:
+        con.execute("DELETE FROM item_domains WHERE item_id=?", (item["id"],))
+        for domain_id in domains:
+            con.execute(
+                "INSERT OR IGNORE INTO item_domains(item_id,domain_id) VALUES(?,?)",
+                (item["id"], domain_id),
+            )
+
+
+def _hint_matches(blob: str, hint: str) -> bool:
+    if " " in hint:
+        return hint in blob
+    return re.search(rf"(?<![a-z0-9]){re.escape(hint)}(?![a-z0-9])", blob) is not None
 
 
 def infer_domains(text: str) -> list[str]:
     blob = text.lower()
     hits = []
     for domain, hints in DOMAIN_HINTS.items():
-        if any(h in blob for h in hints):
+        if any(_hint_matches(blob, h) for h in hints):
             hits.append(domain)
     return hits or ["programming"]
 
@@ -450,6 +519,160 @@ def record_outcome(con: sqlite3.Connection, task: str, item_id: str, helpful: bo
     con.commit()
 
 
+def _item_blob(item: dict) -> str:
+    domains = item.get("domains") or []
+    if domains and isinstance(domains[0], dict):
+        domain_ids = " ".join(d.get("id", "") for d in domains)
+    else:
+        domain_ids = " ".join(str(d) for d in domains)
+    return f"{item.get('name','')} {item.get('summary') or ''} {item.get('when_to_use') or ''} {domain_ids}".lower()
+
+
+def usefulness_score(item: dict, domain_id: str, task: str = "") -> float:
+    """Higher is better. Installed items beat star-only lists; awesome-lists win on research."""
+    blob = _item_blob(item)
+    score = 0.0
+    if item.get("installed"):
+        score += 12
+    stars = item.get("stars") or 0
+    score += min(math.log10(stars + 1) * 2.2, 10)
+    score += {"skill": 4, "mcp": 4, "plugin": 2.5, "rule": 1.5, "repo": 1.5}.get(item.get("kind") or "", 0)
+    domain_ids = set()
+    for d in item.get("domains") or []:
+        domain_ids.add(d["id"] if isinstance(d, dict) else d)
+    if domain_id in domain_ids:
+        score += 4
+    task_tokens = _tokens(f"{task} {domain_id}")
+    score += 2.8 * len(task_tokens & _tokens(blob))
+    if any(re.search(rf"(?<![a-z]){w}(?![a-z])", blob) for w in ("awesome", "curated list", "collection of mcp")):
+        score += 2 if domain_id == "research" else -3
+    if re.search(r"(?<![a-z])official(?![a-z])", blob):
+        score += 2
+    if any(w in blob for w in ("homework", "demo-only", "untitled")):
+        score -= 8
+    return score
+
+
+def _compare_why(ranked: list[dict], domain_id: str, task: str) -> list[dict]:
+    out = []
+    for i, item in enumerate(ranked):
+        nxt = ranked[i + 1] if i + 1 < len(ranked) else None
+        installed = "уже установлен" if item.get("installed") else "кандидат с GitHub"
+        stars = item.get("stars")
+        star_bit = f"{stars}★, " if stars else ""
+        why = f"{installed}; {star_bit}{item.get('kind_label') or item.get('kind')} под задачу «{task}»."
+        vs_next = None
+        if nxt:
+            if item.get("installed") and not nxt.get("installed"):
+                vs_next = f"Выше {nxt.get('name')}: стоит в среде, не нужно ставить вслепую."
+            elif (item.get("stars") or 0) > (nxt.get("stars") or 0) + 50:
+                vs_next = f"Выше {nxt.get('name')} по зрелости/звёздам; тот — более узкий инструмент."
+            else:
+                vs_next = f"Ближе к домену {domain_id}, чем {nxt.get('name')}."
+        out.append(
+            {
+                "rank": i + 1,
+                "id": item["id"],
+                "name": item["name"],
+                "kind": item.get("kind"),
+                "kind_label": item.get("kind_label") or item.get("kind"),
+                "summary": (item.get("summary") or "")[:240],
+                "when_to_use": item.get("when_to_use"),
+                "stars": item.get("stars"),
+                "installed": int(item.get("installed") or 0),
+                "repo_url": item.get("repo_url"),
+                "score": round(float(item.get("score") or 0), 2),
+                "why": why,
+                "vs_next": vs_next,
+            }
+        )
+    return out
+
+
+def tops_for_domain(con: sqlite3.Connection, domain_id: str, k: int = 3) -> dict:
+    tasks = DOMAIN_TASKS.get(domain_id) or [domain_id]
+    rows = con.execute(
+        """
+        SELECT DISTINCT i.* FROM items i
+        JOIN item_domains idm ON idm.item_id = i.id
+        WHERE idm.domain_id = ?
+        """,
+        (domain_id,),
+    ).fetchall()
+    items = []
+    for row in rows:
+        item = dict(row)
+        item["domains"] = item_domains(con, item["id"])
+        item["kind_label"] = KIND_LABEL.get(item["kind"], item["kind"])
+        items.append(item)
+
+    overall = []
+    for item in items:
+        scored = dict(item)
+        scored["score"] = usefulness_score(item, domain_id, tasks[0] if tasks else domain_id)
+        overall.append(scored)
+    overall.sort(key=lambda x: (-x["score"], -(x.get("stars") or 0), x["name"]))
+    discovered = [x for x in overall if not x.get("installed")]
+    discovered.sort(key=lambda x: (-x["score"], -(x.get("stars") or 0), x["name"]))
+
+    by_task = []
+    for task in tasks:
+        ranked = []
+        for item in items:
+            scored = dict(item)
+            scored["score"] = usefulness_score(item, domain_id, task)
+            ranked.append(scored)
+        ranked.sort(key=lambda x: (-x["score"], -(x.get("stars") or 0), x["name"]))
+        cand = [x for x in ranked if not x.get("installed")]
+        by_task.append(
+            {
+                "task": task,
+                "top": _compare_why(ranked[:k], domain_id, task),
+                "candidates": _compare_why(cand[:k], domain_id, task),
+            }
+        )
+
+    domain_row = con.execute("SELECT * FROM domains WHERE id=?", (domain_id,)).fetchone()
+    return {
+        "domain": domain_id,
+        "label": dict(domain_row)["label"] if domain_row else domain_id,
+        "top": _compare_why(overall[:k], domain_id, tasks[0] if tasks else domain_id),
+        "candidates": _compare_why(discovered[:k], domain_id, tasks[0] if tasks else domain_id),
+        "by_task": by_task,
+    }
+
+
+def tops(con: sqlite3.Connection, domain: str | None = None, task: str | None = None, k: int = 3) -> dict:
+    if task:
+        ranked = rank_for_task(con, task, k=max(k, 7))
+        rec = ranked.get("recommend") or []
+        target_domain = domain or ((ranked.get("domains") or ["programming"])[0])
+        for item in rec:
+            item["score"] = usefulness_score(item, target_domain, task) + float(item.get("score") or 0)
+        rec.sort(key=lambda x: (-x["score"], -x.get("installed", 0), x["name"]))
+        return {
+            "task": task,
+            "domains": ranked.get("domains") or [],
+            "top": _compare_why(rec[:k], target_domain, task),
+        }
+    domain_ids = [domain] if domain else [d["id"] for d in list_domains(con)]
+    return {
+        "k": k,
+        "domains": [tops_for_domain(con, d, k=k) for d in domain_ids],
+    }
+
+
+def write_tops(con: sqlite3.Connection, path: Path | None = None) -> dict:
+    payload = {
+        "updated_at": datetime.now().isoformat(timespec="seconds"),
+        **tops(con, k=3),
+    }
+    dest = path or TOPS_PATH
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    return payload
+
+
 def ensure_db() -> sqlite3.Connection:
     con = connect()
     init_schema(con)
@@ -477,3 +700,5 @@ if __name__ == "__main__":
     print("domains", con.execute("SELECT COUNT(*) FROM domains").fetchone()[0])
     print("items", con.execute("SELECT COUNT(*) FROM items").fetchone()[0])
     print("edges", con.execute("SELECT COUNT(*) FROM edges").fetchone()[0])
+    payload = write_tops(con)
+    print("tops", sum(len(d.get("top") or []) for d in payload.get("domains") or []))
