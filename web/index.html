@@ -41,7 +41,15 @@
     .detail p { color: var(--text); }
     .muted { color: var(--muted); }
     a { color: var(--accent); }
-    .empty { color: var(--muted); padding-top: 40px; }
+    .tops { margin-top: 16px; }
+    .tops h3 { font-size: 12px; color: var(--muted); font-weight: 600; margin: 0 0 8px; text-transform: uppercase; letter-spacing: .04em; }
+    .tops table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .tops th, .tops td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .tops th { color: var(--muted); font-weight: 500; }
+    .tops .rank { color: var(--accent); width: 18px; }
+    .tops .why { color: var(--muted); font-size: 11px; margin-top: 2px; }
+    .task-block { margin: 10px 0 14px; }
+    .task-block .task { font-size: 12px; margin-bottom: 4px; }
     @media (max-width: 900px) {
       .app { grid-template-columns: 1fr; grid-template-rows: auto 60vh auto; }
       aside, .detail { border: 0; border-bottom: 1px solid var(--line); }
@@ -55,6 +63,7 @@
       <div class="sub">Скиллы и MCP по доменам. Клик по узлу — карточка справа.</div>
       <input id="q" type="search" placeholder="Поиск по имени…" />
       <div id="filters" class="filters"></div>
+      <div id="tops" class="tops"></div>
       <div class="legend">
         <div><span class="dot" style="background:#e8eaed;width:14px;height:14px;border-radius:4px"></span>Домен</div>
         <div><span class="dot" style="background:#7cb87c"></span>Скилл</div>
@@ -72,10 +81,13 @@
     let all = { nodes: [], edges: [], domains: [] };
     let network;
     let activeDomain = "";
+    let topsCache = null;
 
     async function boot() {
       all = await (await fetch("/api/graph")).json();
+      topsCache = await (await fetch("/api/tops")).json();
       renderFilters();
+      renderTops();
       draw();
     }
 
@@ -93,7 +105,51 @@
         </button>
       `).join("");
       el.querySelectorAll("button").forEach(btn => {
-        btn.onclick = () => { activeDomain = btn.dataset.id; renderFilters(); draw(); };
+        btn.onclick = () => { activeDomain = btn.dataset.id; renderFilters(); renderTops(); draw(); };
+      });
+    }
+
+    function renderTops() {
+      const el = document.getElementById("tops");
+      if (!topsCache || !topsCache.domains) { el.innerHTML = ""; return; }
+      const blocks = activeDomain
+        ? topsCache.domains.filter(d => d.domain === activeDomain)
+        : topsCache.domains;
+      const html = blocks.map(d => {
+        const rows = (d.top || []).map(t => `
+          <tr>
+            <td class="rank">${t.rank}</td>
+            <td>
+              <a href="#" data-id="${t.id}">${t.name}</a>
+              <div class="why">${t.why || ""}${t.vs_next ? " " + t.vs_next : ""}</div>
+            </td>
+          </tr>`).join("");
+        const candRows = (d.candidates || []).map(t => `
+          <tr>
+            <td class="rank">${t.rank}</td>
+            <td>
+              <a href="#" data-id="${t.id}">${t.name}</a>
+              <div class="why">${t.stars ? t.stars + "★ · " : ""}${t.summary || ""}</div>
+            </td>
+          </tr>`).join("");
+        const tasks = (d.by_task || []).map(bt => {
+          const installed = (bt.top || []).map(t => `<div>${t.rank}. ${t.name}</div>`).join("");
+          const cands = (bt.candidates || []).map(t => `<div>${t.rank}. ${t.name}</div>`).join("");
+          return `<div class="task-block"><div class="task muted">${bt.task}</div>${installed}${cands ? `<div class="why">GitHub: ${cands.replace(/<\/?div>/g," ")}</div>` : ""}</div>`;
+        }).join("");
+        return `<h3>Топ-3 · ${d.label}</h3>
+          <table><thead><tr><th>#</th><th>В среде</th></tr></thead><tbody>${rows}</tbody></table>
+          ${candRows ? `<div class="legend" style="margin-top:10px">Кандидаты GitHub</div>
+          <table><tbody>${candRows}</tbody></table>` : ""}
+          ${activeDomain ? `<div class="legend" style="margin-top:12px">По задачам</div>${tasks}` : ""}`;
+      }).join("");
+      el.innerHTML = html || "";
+      el.querySelectorAll("a[data-id]").forEach(a => {
+        a.onclick = ev => {
+          ev.preventDefault();
+          const node = all.nodes.find(x => x.id === a.dataset.id);
+          if (node) { show(node); if (network) { network.selectNodes([node.id]); network.focus(node.id, { scale: 1.2 }); } }
+        };
       });
     }
 

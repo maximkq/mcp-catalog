@@ -17,6 +17,7 @@ from catalog import (
     infer_domains,
     upsert_item,
     write_discovered,
+    write_tops,
 )
 
 ROOT = Path(__file__).resolve().parent
@@ -29,13 +30,36 @@ QUERIES = [
     'model context protocol in:description archived:false stars:>=15',
     "cursor SKILL.md stars:>=5 archived:false",
     "awesome mcp servers in:name,description stars:>=50",
+    "figma mcp stars:>=20 archived:false fork:false",
+    "linear mcp stars:>=15 archived:false fork:false",
+    "video mcp-server stars:>=5 archived:false fork:false",
 ]
 
 USEFUL = re.compile(
-    r"mcp|model context protocol|cursor|claude|llm|agent skill|ai agent|langgraph|mcp-server",
+    r"mcp|model context protocol|cursor|claude|llm|agent skill|ai agent|langgraph|mcp-server|skill\.md",
     re.I,
 )
-SKIP = re.compile(r"homework|my-first|test-repo|untitled|demo-only", re.I)
+SKIP = re.compile(
+    r"homework|my-first|test-repo|untitled|demo-only|coursework|assignment"
+    r"|pentest|penetration testing|offensive-security|exploit kit|reverse engineering"
+    r"|reconnaissance|pentesting",
+    re.I,
+)
+def is_generic_awesome_list(name: str, desc: str) -> bool:
+    n = (name or "").lower()
+    d = (desc or "").lower().strip()
+    if re.search(r"osint|medical|trading|devops|legal|gamedev|commerce|devtools|registry", f"{n} {d}"):
+        return False
+    if re.search(r"awesome[-_ ]mcp[-_ ](servers?|list)", n) or "awesome-mcp-zh" in n:
+        return True
+    if n.endswith("mcp-hub") or n.endswith("/mcp-hub"):
+        return True
+    if re.match(
+        r"a (curated|comprehensive) (list|collection) of (the )?(best )?(awesome )?(model context protocol( \(mcp\))?|mcp) servers",
+        d,
+    ):
+        return True
+    return False
 FRESH_AFTER = datetime.now(timezone.utc) - timedelta(days=540)
 
 
@@ -66,7 +90,7 @@ def github_search(query: str, per_page: int = 20) -> list[dict]:
     return payload.get("items") or []
 
 
-def is_useful(repo: dict) -> str | None:
+def is_useful(repo: dict, existing: dict[str, dict] | None = None) -> str | None:
     name = repo.get("full_name") or repo.get("name") or ""
     desc = repo.get("description") or ""
     blob = f"{name} {desc}"
@@ -86,6 +110,16 @@ def is_useful(repo: dict) -> str | None:
             pass
     if (repo.get("stargazers_count") or 0) < 5:
         return "too-few-stars"
+    if is_generic_awesome_list(name, desc):
+        item_id = f"repo:{name.lower()}"
+        already = existing or {}
+        if item_id not in already:
+            has_generic = any(
+                is_generic_awesome_list(v.get("name") or "", v.get("summary") or "")
+                for v in already.values()
+            )
+            if has_generic:
+                return "duplicate-awesome-list"
     return None
 
 
@@ -107,6 +141,26 @@ def to_item(repo: dict) -> dict:
     }
 
 
+def prune_existing(existing: dict[str, dict]) -> list[dict]:
+    awesome = [
+        item
+        for item in existing.values()
+        if is_generic_awesome_list(item.get("name") or "", item.get("summary") or "")
+    ]
+    keep_awesome = max(awesome, key=lambda x: x.get("stars") or 0)["id"] if awesome else None
+    pruned = []
+    for item_id, item in list(existing.items()):
+        blob = f"{item.get('name','')} {item.get('summary') or ''}"
+        if SKIP.search(blob):
+            pruned.append({"repo": item.get("name"), "reason": "prune-skip-pattern"})
+            del existing[item_id]
+            continue
+        if is_generic_awesome_list(item.get("name") or "", item.get("summary") or "") and item_id != keep_awesome:
+            pruned.append({"repo": item.get("name"), "reason": "prune-duplicate-awesome-list"})
+            del existing[item_id]
+    return pruned
+
+
 def load_existing_discovered() -> dict[str, dict]:
     if not DISCOVERED_PATH.exists():
         return {}
@@ -116,15 +170,16 @@ def load_existing_discovered() -> dict[str, dict]:
 
 def main() -> None:
     existing = load_existing_discovered()
+    skipped = prune_existing(existing)
     seen_urls = {item.get("repo_url") for item in existing.values()}
-    added, updated, skipped = [], [], []
+    added, updated = [], []
     fetched = 0
 
     for query in QUERIES:
         repos = github_search(query)
         fetched += len(repos)
         for repo in repos:
-            reason = is_useful(repo)
+            reason = is_useful(repo, existing)
             if reason:
                 skipped.append({"repo": repo.get("full_name"), "reason": reason})
                 continue
@@ -144,12 +199,16 @@ def main() -> None:
         time.sleep(2 if not _token() else 0.3)
 
     items = sorted(existing.values(), key=lambda x: (-(x.get("stars") or 0), x["name"]))
+    for item in items:
+        item["domains"] = infer_domains(f"{item.get('name','')} {item.get('summary') or ''}")
     write_discovered(items)
 
     con = ensure_db()
+    con.execute("DELETE FROM items WHERE kind='repo'")
     for item in items:
         upsert_item(con, item, item.get("domains") or [])
     con.commit()
+    write_tops(con)
 
     report = {
         "ran_at": datetime.now().isoformat(timespec="seconds"),
