@@ -19,12 +19,13 @@ py -3 serve.py
 
 В этом проекте уже есть `.cursor/mcp.json`. Чтобы каталог был во всех чатах, добавьте тот же сервер в `~/.cursor/mcp.json`.
 
-Инструменты: `rank_for_task`, `search`, `get`, `graph_summary`, `record_outcome`.
+Инструменты: `rank_for_task`, `tops`, `search`, `get`, `graph_summary`, `record_outcome`.
 
 ## Данные
 
 - `data/seed.json` — ваши установленные скиллы/MCP и связи
 - `data/discovered.json` — то, что нашёл недельный обход GitHub
+- `data/tops.json` — топ-3 по доменам и задачам (установленные vs кандидаты GitHub)
 - `data/catalog.db` — SQLite (создаётся при первом запуске)
 - `py -3 catalog.py` — пересобрать seed + локальные `SKILL.md` + discovered
 

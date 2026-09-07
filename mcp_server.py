@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 import sys
 
-from catalog import ensure_db, get_item, graph_payload, rank_for_task, record_outcome, search
+from catalog import ensure_db, get_item, graph_payload, rank_for_task, record_outcome, search, tops
 
 TOOLS = [
     {
@@ -17,6 +17,21 @@ TOOLS = [
                 "k": {"type": "integer", "description": "How many items to return", "default": 7},
             },
             "required": ["task"],
+        },
+    },
+    {
+        "name": "tops",
+        "description": "Top-3 useful skills/MCPs per domain with comparisons, or top-3 for a specific task. Call after rank_for_task.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "domain": {
+                    "type": "string",
+                    "description": "design | writing | programming | video | automation | research | data | ops",
+                },
+                "task": {"type": "string", "description": "Optional task; if set, rank top-k for that task"},
+                "k": {"type": "integer", "description": "How many items per table", "default": 3},
+            },
         },
     },
     {
@@ -100,6 +115,13 @@ def call_tool(name: str, arguments: dict) -> dict:
     con = ensure_db()
     if name == "rank_for_task":
         return rank_for_task(con, arguments["task"], int(arguments.get("k") or 7))
+    if name == "tops":
+        return tops(
+            con,
+            domain=arguments.get("domain"),
+            task=arguments.get("task"),
+            k=int(arguments.get("k") or 3),
+        )
     if name == "search":
         return {"items": search(con, arguments["query"], arguments.get("kind"))}
     if name == "get":
