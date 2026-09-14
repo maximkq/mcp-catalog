@@ -12,10 +12,11 @@ description: >-
 Before a non-trivial task:
 
 1. Call MCP `mcp-catalog` tool `rank_for_task` with the user's request.
-2. Note which **domains** matched (design / writing / programming / …).
-3. Prefer **already installed** items.
-4. Read the listed skills (`SKILL.md`) before using their MCPs.
-5. Do not install new MCPs without asking.
+2. Call `tops` (optionally with the matched domain) for the top-3 comparison table.
+3. Note which **domains** matched (design / writing / programming / …).
+4. Prefer **already installed** items (TOP1 of the domain, then TOP2).
+5. Read the listed skills (`SKILL.md`) before using their MCPs.
+6. Do not install new MCPs without asking.
 
 Skip this for one-line questions.
 
