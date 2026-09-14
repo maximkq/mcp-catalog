@@ -6,7 +6,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-from catalog import ensure_db, get_item, graph_payload, rank_for_task, search
+from catalog import ensure_db, get_item, graph_payload, rank_for_task, search, tops
 
 ROOT = Path(__file__).resolve().parent
 WEB = ROOT / "web"
@@ -47,6 +47,12 @@ class Handler(BaseHTTPRequestHandler):
         if parsed.path == "/api/rank":
             task = (qs.get("task") or [""])[0]
             self._json(rank_for_task(con, task))
+            return
+        if parsed.path == "/api/tops":
+            domain = (qs.get("domain") or [None])[0]
+            task = (qs.get("task") or [None])[0]
+            k = int((qs.get("k") or ["3"])[0] or 3)
+            self._json(tops(con, domain=domain, task=task, k=k))
             return
         if parsed.path == "/api/search":
             self._json(search(con, (qs.get("q") or [""])[0], (qs.get("kind") or [None])[0]))

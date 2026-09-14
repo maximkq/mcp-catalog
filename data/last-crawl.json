@@ -1,121 +1,269 @@
 {
-  "ran_at": "2026-08-17T21:28:16",
-  "fetched": 100,
+  "ran_at": "2026-09-14T06:02:36",
+  "fetched": 160,
   "added": [
-    "repo:olgasafonova/miro-mcp-server",
-    "repo:olgasafonova/mediawiki-mcp-server",
-    "repo:jmrplens/gitlab-mcp-server",
-    "repo:ondata/ckan-mcp-server",
-    "repo:boettiger-lab/mcp-data-server",
-    "repo:datadog-labs/mcp-server",
-    "repo:kernel/kernel-mcp-server",
-    "repo:sonarsource/sonarqube-mcp-server",
-    "repo:makeplane/plane-mcp-server",
-    "repo:apify/apify-mcp-server",
-    "repo:aliyun/alibabacloud-devops-mcp-server",
-    "repo:apappascs/mcp-servers-hub",
-    "repo:docdyhr/simplenote-mcp-server",
-    "repo:mindstone/mcp-servers",
-    "repo:codescene-oss/codescene-mcp-server",
-    "repo:remnux/remnux-mcp-server",
-    "repo:github/github-mcp-server",
-    "repo:qase-tms/qase-mcp-server",
-    "repo:servosity/msp-skills",
-    "repo:dhapat3927/mcp-edd-analytics-vantage",
-    "repo:gefsikatsinelou/metasearchmcp",
-    "repo:sdsrss/claude-mem-lite",
-    "repo:colinvaughn/synaptic",
-    "repo:mksglu/context-mode",
-    "repo:decocms/studio",
-    "repo:modelcontextprotocol/ruby-sdk",
-    "repo:awslabs/mcp",
-    "repo:embedded-society/altium-designer-mcp",
-    "repo:patdolitse/piia-engram",
-    "repo:mcp-use/mcp-use",
-    "repo:firelock-ai/kin",
-    "repo:caura-ai/caura",
-    "repo:markhuangai/dense-mem",
-    "repo:speakeasy-api/gram",
-    "repo:bitbonsai/mcpvault",
-    "repo:modelcontextprotocol/rust-sdk",
-    "repo:stacklok/toolhive",
-    "repo:rsl-innovation/mem-port",
-    "repo:modelcontextprotocol/modelcontextprotocol",
-    "repo:mrpulor-gh/nuphus-mcp",
-    "repo:dicklesworthstone/fastmcp_rust",
-    "repo:antoinebou12/uml-mcp",
-    "repo:eric-terminal/etos-llm-studio",
-    "repo:aaronsb/google-workspace-mcp",
-    "repo:danicat/godoctor",
-    "repo:modelcontextprotocol/python-sdk",
-    "repo:mozilla/firefox-devtools-mcp",
-    "repo:gindhar2112/frida-mcp",
-    "repo:tinyfish-io/agentql-mcp",
-    "repo:fellowgeek/mcp-memory",
-    "repo:exasol/mcp-server",
-    "repo:sassoftware/sas-mcp-server",
-    "repo:xaiht/tlamatini",
-    "repo:marceloeatworld/nixos-ai-skill",
+    "repo:achiya-automation/safari-mcp",
+    "repo:advanced-security/codeql-development-mcp-server",
+    "repo:bytebase/dbhub",
+    "repo:conorbronsdon/gws-mcp-server",
+    "repo:czlonkowski/n8n-mcp",
+    "repo:epistates/turbovault",
+    "repo:erfnzdeh/arvancloud-agent-skill",
+    "repo:ericzakariasson/pg-mcp-server",
+    "repo:falkordb/falkordb-mcpserver",
+    "repo:feichanggege/ecommerce-visual-copywriting-skill",
+    "repo:flux159/mcp-server-kubernetes",
+    "repo:gitguardian/ggmcp",
+    "repo:global-ai-group-inc/content-generation-skills",
+    "repo:grafana/mcp-grafana",
+    "repo:guaardvark/guaardvark",
+    "repo:guymanndude/mnemo-cortex",
+    "repo:hack23/european-parliament-mcp-server",
+    "repo:jungjaehoon-lifegamez/mama",
+    "repo:korotovsky/slack-mcp-server",
+    "repo:lemonade-sdk/lemonade",
+    "repo:magichourhq/magic-hour-mcp",
+    "repo:makenotion/notion-mcp-server",
+    "repo:manojmallick/sigmap",
+    "repo:moatazhamada/ai-omni-skills",
+    "repo:neondatabase/mcp-server-neon",
+    "repo:nicobailon/pi-mcp-adapter",
+    "repo:nirholas/binance-mcp",
+    "repo:nirholas/binance-us-mcp",
+    "repo:nirholas/ethereum-wallet-toolkit",
+    "repo:nirholas/extract-llms-docs",
+    "repo:nirholas/lyra-tool-discovery",
+    "repo:nirholas/mcp-notify",
+    "repo:okx/agent-trade-kit",
+    "repo:publora/skills",
+    "repo:riemannzeta/patent_mcp_server",
+    "repo:robhunter/agentdeals",
+    "repo:s-stefanov/actual-mcp",
+    "repo:scottcjn/rustchain-mcp",
+    "repo:slackapi/slack-skills-plugin",
+    "repo:studiomeyer-io/mcp-video",
+    "repo:tachyonmcp/tachyon",
+    "repo:tk-fantasy/fantasy",
+    "repo:tufantunc/ssh-mcp",
+    "repo:uarlouski/testrail-mcp-server",
+    "repo:veniceai/skills",
+    "repo:vsh5dvsch7-png/yueying",
+    "repo:weftcut/weftcut",
+    "repo:x777/frontstage",
+    "repo:yerdaulet-damir/awesome-solo-ai"
+  ],
+  "updated": [
+    "repo:datalayer/jupyter-mcp-server",
+    "repo:stickerdaniel/linkedin-mcp-server",
+    "repo:infokom-ki/wazuh-mcp-server",
+    "repo:containers/kubernetes-mcp-server",
+    "repo:nikolausm/imap-mcp-server",
+    "repo:dawncr0w/affine-mcp-server",
+    "repo:danielsogl/lighthouse-mcp-server",
+    "repo:linny006/trending-claude-skills",
+    "repo:mambo-wang/codewiki-plus",
+    "repo:54yyyu/zotero-mcp",
+    "repo:genomoncology/biomcp",
+    "repo:mockloop/mockloop-mcp",
     "repo:agent-sh/agnix",
-    "repo:1102tools-dev/federal-contracting-skills",
-    "repo:spacezephyr/build-your-harness",
-    "repo:skywain/trip-planner-skill",
+    "repo:terminalskills/skills",
+    "repo:marceloeatworld/nixos-ai-skill",
     "repo:marceloeatworld/hyprland-ai-skill",
-    "repo:mxyhi/ok-skills",
-    "repo:donald-ada/workinggenius",
-    "repo:luna-prompts/skillnote",
-    "repo:arpitg1304/robotics-agent-skills",
-    "repo:francyjglisboa/agent-skill-creator",
-    "repo:gamedev-skills/awesome-gamedev-agent-skills",
-    "repo:didit-protocol/skills",
-    "repo:seb1n/awesome-ai-agent-skills",
-    "repo:naorsabag/openhop",
     "repo:avenoxai/avenoxskills",
+    "repo:luna-prompts/skillnote",
+    "repo:mxyhi/ok-skills",
+    "repo:gamedev-skills/awesome-gamedev-agent-skills",
     "repo:dbwls99706/ros2-engineering-skills",
-    "repo:codealive-ai/codealive-skills",
+    "repo:alpacahq/alpaca-skills",
+    "repo:naorsabag/openhop",
     "repo:dominic789654/awesome-deepseek-harness",
     "repo:homeassistant-ai/ha-mcp",
-    "repo:tensorblock/awesome-mcp-servers",
-    "repo:jsonbored/awesome-claude",
-    "repo:aianytime/awesome-mcp-server",
-    "repo:soxoj/awesome-osint-mcp-servers",
     "repo:devopsaiguru123/awesome-agentic-devops",
-    "repo:llmquant/awesome-trading-agents",
-    "repo:ccplugins/awesome-claude-code-plugins",
-    "repo:toolsdk-ai/toolsdk-mcp-registry",
-    "repo:yuzehao2023/awesome-mcp-servers",
-    "repo:vaquill-ai/awesome-legaltech",
-    "repo:ever-works/awesome-mcp-servers",
-    "repo:punkpeye/awesome-mcp-devtools",
     "repo:punkpeye/awesome-mcp-servers",
-    "repo:wesammustafa/claude-code-everything-you-need-to-know",
-    "repo:composio-community/awesome-claude-plugins",
-    "repo:mentionnetwork/awesome-agentic-commerce",
-    "repo:wong2/awesome-mcp-servers",
-    "repo:sunanhe/awesome-medical-mcp-servers"
+    "repo:soxoj/awesome-osint-mcp-servers",
+    "repo:vaquill-ai/awesome-legaltech",
+    "repo:kimimgo/awesome-ai-cae",
+    "repo:rankspotai/awesome-seo-mcp",
+    "repo:blockrunai/awesome-finance-mcp",
+    "repo:toolsdk-ai/toolsdk-mcp-registry",
+    "repo:llmquant/awesome-trading-agents",
+    "repo:glips/figma-context-mcp",
+    "repo:awdr74100/figwright",
+    "repo:southleft/figma-console-mcp",
+    "repo:figma/mcp-server-guide",
+    "repo:manavarya09/design-extract",
+    "repo:gethuman-sh/human",
+    "repo:natdexterra/work-with-design-systems",
+    "repo:referodesign/refero_skill",
+    "repo:alvinindra/figma-mcp-rust",
+    "repo:redongreen/uspec",
+    "repo:gethopp/figma-mcp-bridge",
+    "repo:marvkr/better-design",
+    "repo:tathagat22/plumb-mcp",
+    "repo:sanctuarycomputer/figmog",
+    "repo:khoj-ai/pipali",
+    "repo:yogsoth-ai/de-anthropocentric-research-engine",
+    "repo:raven-scout/scout-plugin",
+    "repo:tacticlaunch/mcp-linear",
+    "repo:wrsmith108/linear-claude-skill",
+    "repo:agent-field/plandb",
+    "repo:cheriftj/c4-model-skill",
+    "repo:ffroliva/gflow-cli",
+    "repo:kyanitelabs/kinocut",
+    "repo:guimatheus92/mcp-video-analyzer",
+    "repo:stabgan/openrouter-mcp-multimodal",
+    "repo:ammirosoh/kdenlive-mcp"
   ],
-  "updated": [],
   "skipped": [
     {
-      "repo": "voxel51/fiftyone-mcp-server",
+      "repo": "microcmsio/microcms-mcp-server",
       "reason": "no-description"
     },
     {
-      "repo": "hashicorp/vault-mcp-server",
+      "repo": "kingpanther13/Hubitat-local-MCP-server",
       "reason": "no-description"
     },
     {
-      "repo": "PerpetualSoftware/pad",
+      "repo": "nulab/backlog-mcp-server",
+      "reason": "no-description"
+    },
+    {
+      "repo": "0xJacky/nginx-ui",
       "reason": "not-relevant"
     },
     {
-      "repo": "crbnos/carbon",
+      "repo": "hproxy-com/free-proxy-list",
+      "reason": "skip-pattern"
+    },
+    {
+      "repo": "zpratt/lousy-agents",
       "reason": "not-relevant"
     },
     {
-      "repo": "docxology/template",
+      "repo": "FreePeak/LeanKG",
+      "reason": "not-relevant"
+    },
+    {
+      "repo": "taxueseek/argo",
+      "reason": "not-relevant"
+    },
+    {
+      "repo": "Ratimon/openquok-monorepo",
+      "reason": "not-relevant"
+    },
+    {
+      "repo": "WillEhrendreich/SageFs",
+      "reason": "not-relevant"
+    },
+    {
+      "repo": "Gindhar2112/frida-mcp",
+      "reason": "skip-pattern"
+    },
+    {
+      "repo": "AynOps/AynOps",
+      "reason": "skip-pattern"
+    },
+    {
+      "repo": "TensorBlock/awesome-mcp-servers",
+      "reason": "duplicate-awesome-list"
+    },
+    {
+      "repo": "AIAnytime/Awesome-MCP-Server",
+      "reason": "duplicate-awesome-list"
+    },
+    {
+      "repo": "yzfly/Awesome-MCP-ZH",
+      "reason": "duplicate-awesome-list"
+    },
+    {
+      "repo": "MobinX/awesome-mcp-list",
+      "reason": "duplicate-awesome-list"
+    },
+    {
+      "repo": "lobstercare/mcp-hub",
+      "reason": "duplicate-awesome-list"
+    },
+    {
+      "repo": "keyline-icons/keyline-icons",
+      "reason": "not-relevant"
+    },
+    {
+      "repo": "memi-design/memi",
+      "reason": "not-relevant"
+    },
+    {
+      "repo": "superdoccimo/figma-mcp-free",
+      "reason": "no-description"
+    },
+    {
+      "repo": "0xmiki/figmaboy",
+      "reason": "not-relevant"
+    },
+    {
+      "repo": "magic-spells/figma-mcp-bridge",
+      "reason": "no-description"
+    },
+    {
+      "repo": "macro-inc/macro",
+      "reason": "not-relevant"
+    },
+    {
+      "repo": "mickyarun/bodhiorchard",
+      "reason": "not-relevant"
+    },
+    {
+      "repo": "hraness/slopcamera",
+      "reason": "not-relevant"
+    },
+    {
+      "repo": "LunarWerxs/SageThumbs-2k",
+      "reason": "not-relevant"
+    },
+    {
+      "repo": "COBACOBAINI/vibe",
+      "reason": "not-relevant"
+    },
+    {
+      "repo": "christopherkarani/Wax",
+      "reason": "not-relevant"
+    },
+    {
+      "repo": "xixihhhh/hotclip",
       "reason": "not-relevant"
     }
   ],
-  "catalog_size": 91
+  "catalog_size": 342,
+  "pruned": [
+    {
+      "repo": "dtkmn/mcp-zap-server",
+      "reason": "skip-pentest-owasp-zap"
+    },
+    {
+      "repo": "Evil0ctal/Douyin_TikTok_Download_API",
+      "reason": "skip-scraper-downloader"
+    },
+    {
+      "repo": "nirholas/XActions",
+      "reason": "skip-twitter-growth-bot"
+    },
+    {
+      "repo": "contextstream/mcp-server",
+      "reason": "no-useful-description"
+    },
+    {
+      "repo": "punkpeye/awesome-remote-mcp-servers",
+      "reason": "duplicate-awesome-list"
+    }
+  ],
+  "extras": [
+    "repo:grafana/mcp-grafana",
+    "repo:makenotion/notion-mcp-server",
+    "repo:bytebase/dbhub",
+    "repo:slackapi/slack-skills-plugin",
+    "repo:korotovsky/slack-mcp-server",
+    "repo:manojmallick/sigmap",
+    "repo:epistates/turbovault",
+    "repo:nicobailon/pi-mcp-adapter",
+    "repo:ericzakariasson/pg-mcp-server"
+  ]
 }
